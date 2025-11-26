@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KARGA — Diseña tu mochila</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black px-4">
+    <a class="navbar-brand" href="index.html">
+      <img src="recursos/logo blanco.png" alt="Logo KARGA" height="40" />
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú de navegación">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="index.html">INICIO</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">CATÁLOGO</a></li>
+        <li class="nav-item"><a class="nav-link" href="personaliza.html">PERSONALIZA</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">CONTACTO</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-section d-flex align-items-center text-center text-light">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Diseña tu mochila KARGA</h1>
+      <p class="lead">Personaliza, compra y recibe en tu puerta</p>
+      <div class="d-flex justify-content-center gap-2">
+        <a href="#como-funciona" class="btn btn-outline-light">Cómo funciona</a>
+        <a href="personaliza.html" class="btn btn-dark">Empieza ahora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pasos -->
+  <section id="como-funciona" class="container py-5">
+    <h2 class="text-center mb-4">Cómo funciona</h2>
+    <div class="row g-4 text-center">
+      <!-- Paso 1 -->
+      <div class="col-md-4">
+        <div class="card paso-card" data-paso-card="1" tabindex="0" aria-controls="paso-1-text" aria-expanded="false">
+          <img src="recursos/trio_de_mochilas-removebg-preview.png" class="card-img-top" alt="Paso 1">
+          <div class="card-body">
+            <h5 class="card-title">Elige tu modelo</h5>
+            <p class="text-muted mb-0">Encuentra la base perfecta para tu estilo.</p>
+          </div>
+        </div>
+        <div id="paso-1-text" class="extra-text" data-paso-text="1" hidden aria-hidden="true">
+          Elige una mochila.
+        </div>
+      </div>
+
+      <!-- Paso 2 -->
+      <div class="col-md-4">
+        <div class="card paso-card" data-paso-card="2" tabindex="0" aria-controls="paso-2-text" aria-expanded="false">
+          <img src="recursos/rediseña.png" class="card-img-top" alt="Paso 2">
+          <div class="card-body">
+            <h5 class="card-title">Personaliza tu estampado</h5>
+            <p class="text-muted mb-0">Sube tu PNG y ajústalo con escala y opacidad.</p>
+          </div>
+        </div>
+        <div id="paso-2-text" class="extra-text" data-paso-text="2" hidden aria-hidden="true">
+          Personaliza y elige tus colores.
+        </div>
+      </div>
+
+      <!-- Paso 3 -->
+      <div class="col-md-4">
+        <div class="card paso-card" data-paso-card="3" tabindex="0" aria-controls="paso-3-text" aria-expanded="false">
+          <img src="recursos/image.png" class="card-img-top" alt="Paso 3">
+          <div class="card-body">
+            <h5 class="card-title">Finaliza y recibe</h5>
+            <p class="text-muted mb-0">Agrega al carrito y confirma tu pedido.</p>
+          </div>
+        </div>
+        <div id="paso-3-text" class="extra-text" data-paso-text="3" hidden aria-hidden="true">
+          Verifica tu diseño y recíbela en casa.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA hacia catálogo -->
+  <section class="container py-5">
+    <div class="bg-white border rounded-3 p-4 p-md-5 text-center">
+      <h3 class="mb-2">Explora nuestros modelos</h3>
+      <p class="text-muted mb-3">Descubre mochilas listas para comprar o personalizar.</p>
+      <a href="catalogo.html" class="btn btn-dark">Ver catálogo completo</a>
+    </div>
+  </section>
+
+  <!-- Carrito flotante -->
+  <button id="cart-button" class="cart-button" aria-label="Abrir carrito">
+    <i class="fas fa-shopping-cart"></i>
+  </button>
+  <div id="cart-popover" class="cart-popover d-none" role="dialog" aria-label="Carrito de compras">
+    <div class="cart-content">
+      <button class="close-btn" aria-label="Cerrar carrito">&times;</button>
+      <h5>Carrito de compras</h5>
+      <ul id="cart-items" class="list-group mb-3"></ul>
+      <p id="cart-total" class="fw-bold text-end">Total: 0 Bs</p>
+      <button class="btn btn-dark w-100">Finalizar compra</button>
+    </div>
+  </div>
+
+  <!-- Popover central de compra -->
+  <div id="purchase-overlay" class="purchase-overlay" aria-hidden="true">
+    <div class="purchase-popover" role="alertdialog" aria-live="assertive" aria-label="Confirmación de compra">
+      <h5>Gracias por su compra</h5>
+      <p>Su pedido ha sido registrado correctamente.</p>
+      <button type="button" id="close-purchase-overlay" class="btn btn-dark">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-black text-light py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-0">© 2025 KARGA Mochilas Personalizadas. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

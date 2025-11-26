@@ -1,0 +1,361 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* ====== BASE ====== */
+body {
+  background-color: #ffffff;
+  color: #212121;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ====== BOTONES ====== */
+.btn {
+  font-weight: 500;
+  border-radius: 30px;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-dark:hover,
+.btn-outline-secondary:hover {
+  transform: scale(1.05);
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+}
+
+/* ====== NAVBAR ====== */
+.navbar-nav .nav-link {
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* ====== HERO ====== */
+.hero-section {
+  background-image: url("recursos/fondo (1).png");
+  background-size: cover;
+  background-position: center;
+  min-height: 80vh;
+  position: relative;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ====== FOOTER ====== */
+footer {
+  font-size: 0.9rem;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+  .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+/* ====== CARDS ====== */
+.card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* ====== PASO CARDS ====== */
+.paso-card {
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.paso-card.zoomed {
+  transform: scale(1.05);
+  z-index: 10;
+  position: relative;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+}
+
+/* Texto extra animado */
+.extra-text {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: 
+    max-height 300ms ease,
+    opacity 250ms ease,
+    transform 250ms ease;
+  margin-top: 0;
+}
+
+.extra-text.show {
+  max-height: 200px; /* ajusta según contenido */
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 12px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #212121;
+}
+
+/* ====== PRODUCTO IMG (catálogo) ====== */
+.producto-img {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+}
+
+.producto-img .vista {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  object-fit: contain;
+}
+
+.producto-img .vista.active {
+  opacity: 1;
+}
+
+/* ====== MOCHILA PREVIEW (personaliza) ====== */
+.mochila-preview {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  isolation: isolate;
+}
+
+.mochila-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.mochila-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.mochila-capa {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.estampado-personal {
+  z-index: 3;
+  opacity: 1;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: opacity 0.2s ease, background-size 0.2s ease, transform 0.2s ease;
+  -webkit-mask-image: url("recursos/frontalb3.png");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: url("recursos/frontalb3.png");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  mix-blend-mode: multiply;
+}
+
+/* ====== FORMULARIO PERSONALIZA ====== */
+#personaliza-form {
+  background: #fff;
+  border-radius: 12px;
+}
+
+#personaliza-form .form-label {
+  font-weight: 500;
+}
+
+#personaliza-form .form-range {
+  accent-color: #212121;
+}
+
+/* ====== CONTACTO ====== */
+.contacto-section {
+  background-image: url("recursos/fondo (1).png");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.contacto-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5); 
+  z-index: 0;
+}
+
+.contacto-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ====== BOTÓN CARRITO ====== */
+.cart-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #212121;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  cursor: pointer;
+  z-index: 1000;
+  transition: transform 0.2s ease;
+}
+
+.cart-button:hover {
+  transform: scale(1.1);
+}
+
+/* ====== POPOVER CARRITO ====== */
+.cart-popover {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  background: #fff;
+  color: #212121;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  width: 300px;
+  padding: 15px;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.cart-popover.d-none {
+  display: none;
+}
+
+.cart-content .close-btn {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+  border: none;
+  background: transparent;
+}
+
+/* ====== MENSAJE DE COMPRA CENTRADO ====== */
+.purchase-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.purchase-popover {
+  background: #ffffff;
+  color: #212121;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  padding: 20px 24px;
+  min-width: 280px;
+  text-align: center;
+  animation: popIn 0.2s ease-out;
+}
+
+.purchase-popover h5 {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.purchase-popover p {
+  margin: 0 0 12px;
+}
+
+.purchase-popover .btn {
+  border-radius: 24px;
+}
+
+/* ====== ANIMACIONES ====== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* Ajuste general para imágenes dentro de cards */
+.card img {
+  width: 100%;
+  height: 250px;   /* altura fija para uniformidad */
+  object-fit: contain; /* mantiene proporción sin recortar */
+}
+
+/* Ajuste específico para las vistas del catálogo */
+.producto-img {
+  position: relative;
+  width: 100%;
+  height: 280px; /* altura uniforme para todas las mochilas */
+  overflow: hidden;
+}
+
+.producto-img .vista {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* todas las vistas se escalan igual */
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.producto-img .vista.active {
+  opacity: 1;
+}
+
+/* Ajuste para las imágenes de pasos */
+.paso-card img {
+  width: 100%;
+  height: 220px; /* altura fija para uniformidad */
+  object-fit: contain;
+}
